@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校企合作入驻 | （AI）爱之城·校园版</title>
+<style>
+:root {
+  --bg:#fff;--card:#fff;--text:#333;--sub:#999;--border:#eee;
+  --accent:#4096ff;--accent-light:#f0f5ff;--green:#00b894;--gold:#e17055;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* Navigation */
+.top-nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000}
+.top-nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:0 24px;height:52px;gap:4px}
+.top-nav .logo{font-weight:700;font-size:0.95rem;color:var(--accent);text-decoration:none;margin-right:16px;white-space:nowrap}
+.top-nav .nav-links{display:flex;align-items:center;gap:0;flex-wrap:wrap;flex:1}
+.top-nav .nav-links a,.top-nav .dropbtn{color:#555;text-decoration:none;font-size:0.78rem;padding:8px 10px;border-radius:4px;white-space:nowrap;transition:all 0.15s;cursor:pointer;border:none;background:none;font-family:inherit}
+.top-nav .nav-links a:hover,.top-nav .dropbtn:hover{color:var(--accent);background:var(--accent-light)}
+.top-nav .nav-links a.accent{color:var(--accent);font-weight:600}
+.top-nav .nav-search{margin-left:auto}
+.top-nav .nav-search input{padding:6px 12px;border:1px solid var(--border);border-radius:4px;font-size:0.78rem;width:150px;background:var(--bg);color:var(--text);outline:none}
+.top-nav .nav-search input:focus{border-color:var(--accent)}
+.dropdown{position:relative;display:inline-block}
+.dropdown-content{display:none;position:absolute;top:100%;left:0;background:#fff;min-width:200px;border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.06);z-index:1001;padding:6px 0}
+.dropdown:hover .dropdown-content{display:block}
+.dropdown-content a{display:block;padding:6px 14px;font-size:0.74rem;color:#555;text-decoration:none}
+.dropdown-content a:hover{background:var(--accent-light);color:var(--accent)}
+
+@media(max-width:768px){.top-nav-inner{flex-wrap:wrap;height:auto;padding:8px 12px}.top-nav .nav-search{margin-left:0;width:100%}.top-nav .nav-search input{width:100%}}
+
+/* Header */
+.header{text-align:center;padding:40px 24px 28px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:24px}
+.header h1{font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.4}
+.header p{color:var(--sub);font-size:0.9rem}
+.header .stats{display:flex;justify-content:center;gap:40px;margin-top:24px;flex-wrap:wrap}
+.header .stat{text-align:center}
+.header .stat .num{font-size:1.8rem;font-weight:700;color:var(--accent)}
+.header .stat .label{font-size:0.78rem;color:var(--sub);margin-top:2px}
+
+/* Section Card */
+.section{background:#fff;border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:16px}
+.section h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.section .desc{font-size:0.8rem;color:var(--sub);margin-bottom:14px;line-height:1.7}
+
+/* Category Cards */
+.cat-grid{display:flex;flex-direction:column;gap:12px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;width:100%}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+.cat-header:hover{background:#fafafa;border-radius:4px}
+.cat-emoji{font-size:1.1rem;line-height:1;font-weight:500;color:var(--accent)}
+.cat-title{font-size:1rem;font-weight:700}
+.cat-sub{font-size:0.78rem;color:var(--sub)}
+.cat-toggle{font-size:1rem;margin-left:auto;transition:transform 0.2s;color:var(--sub)}
+.cat-card.collapsed .ep-list,.cat-card.collapsed .ability-test-block{display:none}
+.cat-card.collapsed .cat-toggle{transform:rotate(-90deg)}
+
+/* Episode List */
+.ep-list{list-style:none}
+.ep-item{border-radius:4px;margin-bottom:4px;border:1px solid transparent}
+.ep-head{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;user-select:none;border-radius:4px;transition:background 0.15s}
+.ep-head:hover{background:#f8f8f8}
+.ep-num{font-size:0.78rem;color:var(--accent);font-weight:600;min-width:42px}
+.ep-info{flex:1;min-width:0}
+.ep-title{font-weight:600;font-size:0.85rem;color:var(--text)}
+.ep-meta{font-size:0.72rem;color:var(--sub)}
+.ep-arr{font-size:0.7rem;color:var(--sub);transition:transform 0.2s}
+.ep-item.open .ep-arr{transform:rotate(180deg)}
+.ep-body{display:none;padding:0 10px 10px}
+.ep-item.open .ep-body{display:block}
+.ep-body .seg{margin-top:8px}
+.ep-body .sn{font-weight:600;font-size:0.8rem;color:var(--accent)}
+.ep-body .sc{font-size:0.78rem;color:#555;line-height:1.7;margin-top:2px}
+
+/* Buttons */
+.btn{display:inline-block;padding:8px 18px;border-radius:4px;font-size:0.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-family:inherit;transition:all 0.15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:0.88}
+.btn-outline{background:#fff;border:1px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent-light)}
+.btn-sm{padding:4px 12px;font-size:0.72rem}
+
+/* Grid helpers */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+
+/* Cards */
+.info-card{border:1px solid var(--border);border-radius:6px;padding:16px}
+.info-card h4{font-size:0.88rem;font-weight:700;margin-bottom:6px}
+.info-card p,.info-card li{font-size:0.78rem;color:#555;line-height:1.7}
+
+/* Tags */
+.tag{display:inline-block;padding:3px 10px;border-radius:3px;font-size:0.68rem;font-weight:600}
+.tag-blue{background:var(--accent-light);color:var(--accent)}
+.tag-green{background:#e6faf5;color:var(--green)}
+.tag-gold{background:#fff5f3;color:var(--gold)}
+
+/* Forms */
+input[type="text"],input[type="email"],input[type="password"],select,textarea{border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:0.82rem;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{width:100%;min-height:80px;resize:vertical}
+
+/* Footer */
+.footer-enhanced{background:#fafafa;color:#aaa;text-align:center;padding:24px 20px;margin-top:32px;border-top:1px solid var(--border);font-size:0.78rem;line-height:2.2}
+.footer-enhanced .footer-path{color:#555;font-weight:600;font-size:0.84rem}
+
+/* Float button */
+.float-btn{position:fixed;right:20px;bottom:28px;background:var(--accent);color:#fff;padding:10px 18px;border-radius:4px;font-size:0.8rem;font-weight:600;z-index:999;text-decoration:none;white-space:nowrap;transition:opacity 0.15s}
+.float-btn:hover{opacity:0.85}
+
+/* Search & Tags */
+.search-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:4px;font-size:0.88rem;outline:none;background:#fff}
+.search-bar input:focus{border-color:var(--accent)}
+.tag-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tag-item{padding:6px 14px;border-radius:4px;font-size:0.78rem;cursor:pointer;border:1px solid var(--border);background:#fff;transition:all 0.15s}
+.tag-item:hover{border-color:var(--accent);color:var(--accent)}
+.tag-item.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Flow steps */
+.flow{display:flex;gap:12px;flex-wrap:wrap}
+.flow-step{flex:1;min-width:140px;text-align:center;padding:16px;border:1px solid var(--border);border-radius:6px}
+.flow-step .fs-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:0.72rem;font-weight:700;line-height:24px;margin:0 auto 8px}
+.flow-step .fs-title{font-weight:700;font-size:0.84rem}
+
+/* Level cards */
+.level{flex:1;min-width:180px;border:1px solid var(--border);border-radius:6px;padding:16px;text-align:center}
+.level.lv1{border-top:3px solid #ddd}
+.level.lv2{border-top:3px solid var(--accent)}
+.level.lv3{border-top:3px solid var(--green)}
+.level .lv-name{font-weight:700;font-size:0.9rem;margin-bottom:6px}
+.level .lv-desc{font-size:0.72rem;color:var(--sub);line-height:1.7}
+
+/* Order card */
+.order-card{border:1px solid var(--border);border-radius:6px;padding:16px;display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.order-card:hover{border-color:var(--accent)}
+.order-card .oc-price{flex-shrink:0;text-align:right}
+.order-card .oc-price .amount{font-size:1.2rem;font-weight:700;color:var(--accent)}
+.order-card .oc-price .unit{font-size:0.68rem;color:var(--sub)}
+
+/* Community */
+.comm-post{border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:12px}
+.comm-post .post-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.comm-post .post-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.72rem;color:#fff;background:var(--accent)}
+.comm-post .post-body{font-size:0.84rem;color:#444;line-height:1.8}
+.comm-post .post-meta{display:flex;gap:16px;margin-top:10px;padding-top:8px;border-top:1px solid #f0f0f0}
+.comm-post .post-meta span{font-size:0.72rem;color:#aaa;cursor:pointer}
+.comm-post .post-meta span:hover{color:var(--accent)}
+
+/* Admin login button */
+.admin-login-btn{margin-left:auto;padding:4px 10px;border:1px solid var(--border);border-radius:3px;background:#fff;color:#aaa;font-size:0.68rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.admin-login-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Empty state */
+.empty{text-align:center;color:#bbb;padding:40px 0;font-size:0.84rem;line-height:2}
+
+/* Exam */
+.exam-card{border:2px solid var(--border);border-radius:8px;padding:20px;text-align:center}
+.exam-card.passed{border-color:var(--green)}
+.exam-card .exam-title{font-size:1rem;font-weight:700;margin-bottom:8px}
+.exam-card .exam-meta{font-size:0.76rem;color:var(--sub);line-height:1.8}
+
+/* Cert */
+.cert-preview{border:4px double var(--accent);border-radius:8px;padding:30px;text-align:center;max-width:500px;margin:0 auto;background:#fafcff}
+.cert-preview .cert-seal{font-size:1.2rem;font-weight:700;color:var(--accent);margin-bottom:12px}
+.cert-preview .cert-name{font-size:1.4rem;font-weight:700;margin-bottom:8px}
+
+@media(max-width:768px){
+  .grid2{grid-template-columns:1fr}
+  .header h1{font-size:1.2rem}
+  .container{padding:16px 12px}
+  .header{padding:28px 16px}
+  .header .stats{gap:20px}
+  .header .stat .num{font-size:1.4rem}
+  .order-card{flex-direction:column}
+  .flow{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <div class="top-nav-inner">
+    <a href="index-campus.html" class="logo">（AI）爱之城·校园版</a>
+    <div class="nav-links">
+      <a href="index-campus.html">首页</a>
+      <a href="course-campus.html">AI考级课程</a>
+      <a href="exam-cert.html">考级中心</a>
+      <a href="task-order.html">实训接单</a>
+      <a href="enterprise-coop.html">校企合作</a>
+      <a href="campus-community.html">校园社区</a>
+      <a href="friend-student.html">我的好友</a>
+    </div>
+    <div class="nav-search"><input type="text" placeholder="搜索课程或考级..."></div>
+    <button class="admin-login-btn" id="loginBtn">登录</button>
+  </div>
+</div>
+<div class="container">
+<div class="header">
+  <h1>校企合作入驻</h1>
+  <p>企业提交资质申请 → 学校审核通过 → 发布真实业务 → 筛选持证学生承接</p>
+</div>
+<div class="section"><h3>入驻流程</h3>
+<div class="flow"><div class="flow-step"><div class="fs-num">1</div><div class="fs-title">提交申请</div><p style="font-size:0.72rem;color:var(--sub)">上传营业执照<br>填写合作需求</p></div><div class="flow-step"><div class="fs-num">2</div><div class="fs-title">学校审核</div><p style="font-size:0.72rem;color:var(--sub)">教师管理员审核<br>资质验证</p></div><div class="flow-step"><div class="fs-num">3</div><div class="fs-title">开通后台</div><p style="font-size:0.72rem;color:var(--sub)">获取企业专属<br>管理后台权限</p></div><div class="flow-step"><div class="fs-num">4</div><div class="fs-title">发布业务</div><p style="font-size:0.72rem;color:var(--sub)">发布AI办公需求<br>设置证书门槛</p></div><div class="flow-step"><div class="fs-num">5</div><div class="fs-title">验收结算</div><p style="font-size:0.72rem;color:var(--sub)">验收学生交付成果<br>发放实训补贴</p></div></div></div>
+
+<div class="section"><h3>企业入驻申请</h3>
+<div style="max-width:500px;margin:0 auto">
+<div style="margin-bottom:10px"><label style="font-size:0.82rem;font-weight:600">企业名称</label><input type="text" style="width:100%" placeholder="请输入企业全称"></div>
+<div style="margin-bottom:10px"><label style="font-size:0.82rem;font-weight:600">所属行业</label><select style="width:100%"><option>财会/金融</option><option>电商/零售</option><option>设计/传媒</option><option>制造/供应链</option><option>IT/科技</option><option>教育培训</option><option>其他</option></select></div>
+<div style="margin-bottom:10px"><label style="font-size:0.82rem;font-weight:600">联系人</label><input type="text" style="width:100%" placeholder="姓名+电话"></div>
+<div style="margin-bottom:10px"><label style="font-size:0.82rem;font-weight:600">合作需求描述</label><textarea placeholder="请描述需要AI办公类学生承接的业务类型..."></textarea></div>
+<div style="text-align:center;margin-top:16px"><button class="btn btn-primary" onclick="alert('申请已提交，将在1-3个工作日内审核')">提交入驻申请</button></div>
+</div></div>
+
+<div class="section"><h3>已入驻合作企业</h3>
+<div class="grid3">
+<div class="info-card"><h4>某科技有限公司</h4><p style="color:#888">行业：IT/科技<br>合作方向：数据分析报表、自动化脚本</p><span class="tag tag-green">已入驻</span></div>
+<div class="info-card"><h4>某文化传媒公司</h4><p style="color:#888">行业：设计/传媒<br>合作方向：AI素材设计、短视频制作</p><span class="tag tag-green">已入驻</span></div>
+<div class="info-card"><h4>某电商运营公司</h4><p style="color:#888">行业：电商/零售<br>合作方向：商品详情页、数据汇总</p><span class="tag tag-green">已入驻</span></div>
+</div>
+<div style="text-align:center;margin-top:12px"><a href="enterprise-dashboard.html" class="btn btn-outline">企业后台入口</a></div></div>
+</div>
+<div class="footer-enhanced">
+  <div class="footer-path">学习AI考级课程 → 参加业务等级考试 → 获取电子证书 → 校内实训 → 校企业务接单 → 就业出口</div>
+  <p style="margin-top:10px">（AI）爱之城·校园版 — 高校AI办公业务考级实训平台</p>
+  <p style="margin-top:6px;font-size:0.72rem">纯校内师生使用 · 不对外开放注册</p>
+</div>
+<a href="teacher-admin.html" class="float-btn">教师管理后台</a>
+<script>
+(function(){
+  var role=localStorage.getItem('campus_role')||'',name=localStorage.getItem('campus_name')||'';
+  var btn=document.getElementById('loginBtn');
+  if(role&&name){btn.textContent=(role==='teacher'?'教师':'学生')+': '+name;btn.style.color='var(--accent)';}
+  btn.onclick=function(){
+    if(role){if(confirm('退出登录？')){localStorage.removeItem('campus_role');localStorage.removeItem('campus_name');location.reload();}return;}
+    var r=prompt('请选择身份:\n1 - 学生（输入学号+姓名）\n2 - 教师（点击取消后进入教师后台）','');
+    if(r===null){localStorage.setItem('campus_role','teacher');localStorage.setItem('campus_name','教师');location.reload();return;}
+    if(r.trim()){localStorage.setItem('campus_role','student');localStorage.setItem('campus_name',r.trim());location.reload();}
+  };
+})();
+</script>
+</body>
+</html>
